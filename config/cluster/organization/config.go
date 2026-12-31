@@ -40,4 +40,22 @@ func Configure(p *config.Provider) {
 		r.Kind = "OrganizationDataScrubbing"
 		r.References["organization"] = common.Organization()
 	})
+
+	p.AddResourceConfigurator("sentry_organization_auth_token", func(r *config.Resource) {
+		r.ShortGroup = group
+		r.Kind = "OrganizationAuthToken"
+		r.References["organization"] = common.Organization()
+	})
+
+	p.AddResourceConfigurator("sentry_organization_settings", func(r *config.Resource) {
+		r.ShortGroup = group
+		r.Kind = "OrganizationSettings"
+		r.References["organization"] = common.Organization()
+	})
+
+	p.AddResourceConfigurator("sentry_organization_user_mapping", func(r *config.Resource) {
+		r.ShortGroup = group
+		r.Kind = "OrganizationUserMapping"
+		r.References["organization"] = common.Organization()
+	})
 }

@@ -23,4 +23,10 @@ func Configure(p *config.Provider) {
 		r.Kind = "IntegrationPagerduty"
 		r.References["organization"] = common.Organization()
 	})
+
+	p.AddResourceConfigurator("sentry_internal_integration", func(r *config.Resource) {
+		r.ShortGroup = group
+		r.Kind = "InternalIntegration"
+		r.References["organization"] = common.Organization()
+	})
 }

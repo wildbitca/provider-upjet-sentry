@@ -15,8 +15,12 @@ var wantGroupKind = map[string][2]string{
 	"sentry_organization_code_mapping":     {"organization", "OrganizationCodeMapping"},
 	"sentry_organization_repository":       {"organization", "OrganizationRepository"},
 	"sentry_organization_data_scrubbing":   {"organization", "OrganizationDataScrubbing"},
+	"sentry_organization_auth_token":       {"organization", "OrganizationAuthToken"},
+	"sentry_organization_settings":         {"organization", "OrganizationSettings"},
+	"sentry_organization_user_mapping":     {"organization", "OrganizationUserMapping"},
 	"sentry_team":                          {"team", "Team"},
 	"sentry_team_member":                   {"team", "TeamMember"},
+	"sentry_external_team":                 {"team", "ExternalTeam"},
 	"sentry_project":                       {"project", "Project"},
 	"sentry_key":                           {"project", "ProjectKey"},
 	"sentry_plugin":                        {"project", "ProjectPlugin"},
@@ -35,6 +39,7 @@ var wantGroupKind = map[string][2]string{
 	"sentry_uptime_monitor":                {"monitor", "UptimeMonitor"},
 	"sentry_integration_opsgenie":          {"integration", "IntegrationOpsgenie"},
 	"sentry_integration_pagerduty":         {"integration", "IntegrationPagerduty"},
+	"sentry_internal_integration":          {"integration", "InternalIntegration"},
 	"sentry_dashboard":                     {"dashboard", "Dashboard"},
 }
 
@@ -98,8 +103,12 @@ var wantReferences = map[string]map[string]string{
 	"sentry_organization_code_mapping":     {"organization": "sentry_organization"},
 	"sentry_organization_repository":       {"organization": "sentry_organization"},
 	"sentry_organization_data_scrubbing":   {"organization": "sentry_organization"},
+	"sentry_organization_auth_token":       {"organization": "sentry_organization"},
+	"sentry_organization_settings":         {"organization": "sentry_organization"},
+	"sentry_organization_user_mapping":     {"organization": "sentry_organization"},
 	"sentry_team":                          {"organization": "sentry_organization"},
 	"sentry_team_member":                   {"organization": "sentry_organization", "team": "sentry_team", "member_id": "sentry_organization_member"},
+	"sentry_external_team":                 {"organization": "sentry_organization", "team": "sentry_team"},
 	"sentry_project":                       {"organization": "sentry_organization", "teams": "sentry_team"},
 	"sentry_key":                           {"organization": "sentry_organization", "project": "sentry_project"},
 	"sentry_plugin":                        {"organization": "sentry_organization", "project": "sentry_project"},
@@ -118,6 +127,7 @@ var wantReferences = map[string]map[string]string{
 	"sentry_uptime_monitor":                {"organization": "sentry_organization", "project": "sentry_project", "owner.team_id": "sentry_team"},
 	"sentry_integration_opsgenie":          {"organization": "sentry_organization"},
 	"sentry_integration_pagerduty":         {"organization": "sentry_organization"},
+	"sentry_internal_integration":          {"organization": "sentry_organization"},
 	"sentry_dashboard":                     {"organization": "sentry_organization"},
 }
 

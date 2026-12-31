@@ -319,6 +319,11 @@ func (in *CronMonitorInitParameters) DeepCopyInto(out *CronMonitorInitParameters
 		*out = new(ScheduleInitParameters)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.Slug != nil {
+		in, out := &in.Slug, &out.Slug
+		*out = new(string)
+		**out = **in
+	}
 	if in.Timezone != nil {
 		in, out := &in.Timezone, &out.Timezone
 		*out = new(string)
@@ -431,6 +436,11 @@ func (in *CronMonitorObservation) DeepCopyInto(out *CronMonitorObservation) {
 		*out = new(ScheduleObservation)
 		(*in).DeepCopyInto(*out)
 	}
+	if in.Slug != nil {
+		in, out := &in.Slug, &out.Slug
+		*out = new(string)
+		**out = **in
+	}
 	if in.Timezone != nil {
 		in, out := &in.Timezone, &out.Timezone
 		*out = new(string)
@@ -525,6 +535,11 @@ func (in *CronMonitorParameters) DeepCopyInto(out *CronMonitorParameters) {
 		in, out := &in.Schedule, &out.Schedule
 		*out = new(ScheduleParameters)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.Slug != nil {
+		in, out := &in.Slug, &out.Slug
+		*out = new(string)
+		**out = **in
 	}
 	if in.Timezone != nil {
 		in, out := &in.Timezone, &out.Timezone

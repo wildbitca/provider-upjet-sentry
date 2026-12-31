@@ -18,8 +18,14 @@ type IntegrationOpsgenieInitParameters struct {
 	// <i style="color:red;font-weight: bold">(ForceNew)</i> The ID of the Opsgenie integration. Source from the URL `https://<organization>.sentry.io/settings/integrations/opsgenie/<integration-id>/` or use the `sentry_organization_integration` data source.
 	IntegrationID *string `json:"integrationId,omitempty" tf:"integration_id,omitempty"`
 
-	// The integration key of the Opsgenie service.
-	IntegrationKeySecretRef v2.LocalSecretKeySelector `json:"integrationKeySecretRef" tf:"-"`
+	// The integration key of the Opsgenie service. Exactly one of `integration_key` or `integration_key_wo` must be set.
+	IntegrationKeySecretRef *v2.LocalSecretKeySelector `json:"integrationKeySecretRef,omitempty" tf:"-"`
+
+	// The integration key of the Opsgenie service. Exactly one of `integration_key` or `integration_key_wo` must be set.11 or later. It is sent on create, when switching from `integration_key`, and whenever `integration_key_wo_version` changes.
+	IntegrationKeyWoSecretRef *v2.LocalSecretKeySelector `json:"integrationKeyWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `integration_key_wo`. Ensure that if an attribute is set, also these are set: "[integration_key_wo]".
+	IntegrationKeyWoVersion *float64 `json:"integrationKeyWoVersion,omitempty" tf:"integration_key_wo_version,omitempty"`
 
 	// <i style="color:red;font-weight: bold">(ForceNew)</i> The organization of this resource.
 	// +crossplane:generate:reference:type=github.com/wildbitca/provider-upjet-sentry/apis/namespaced/organization/v1alpha1.Organization
@@ -43,6 +49,9 @@ type IntegrationOpsgenieObservation struct {
 	// <i style="color:red;font-weight: bold">(ForceNew)</i> The ID of the Opsgenie integration. Source from the URL `https://<organization>.sentry.io/settings/integrations/opsgenie/<integration-id>/` or use the `sentry_organization_integration` data source.
 	IntegrationID *string `json:"integrationId,omitempty" tf:"integration_id,omitempty"`
 
+	// Version of `integration_key_wo`. Ensure that if an attribute is set, also these are set: "[integration_key_wo]".
+	IntegrationKeyWoVersion *float64 `json:"integrationKeyWoVersion,omitempty" tf:"integration_key_wo_version,omitempty"`
+
 	// <i style="color:red;font-weight: bold">(ForceNew)</i> The organization of this resource.
 	Organization *string `json:"organization,omitempty" tf:"organization,omitempty"`
 
@@ -56,9 +65,17 @@ type IntegrationOpsgenieParameters struct {
 	// +kubebuilder:validation:Optional
 	IntegrationID *string `json:"integrationId,omitempty" tf:"integration_id,omitempty"`
 
-	// The integration key of the Opsgenie service.
+	// The integration key of the Opsgenie service. Exactly one of `integration_key` or `integration_key_wo` must be set.
 	// +kubebuilder:validation:Optional
-	IntegrationKeySecretRef v2.LocalSecretKeySelector `json:"integrationKeySecretRef" tf:"-"`
+	IntegrationKeySecretRef *v2.LocalSecretKeySelector `json:"integrationKeySecretRef,omitempty" tf:"-"`
+
+	// The integration key of the Opsgenie service. Exactly one of `integration_key` or `integration_key_wo` must be set.11 or later. It is sent on create, when switching from `integration_key`, and whenever `integration_key_wo_version` changes.
+	// +kubebuilder:validation:Optional
+	IntegrationKeyWoSecretRef *v2.LocalSecretKeySelector `json:"integrationKeyWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `integration_key_wo`. Ensure that if an attribute is set, also these are set: "[integration_key_wo]".
+	// +kubebuilder:validation:Optional
+	IntegrationKeyWoVersion *float64 `json:"integrationKeyWoVersion,omitempty" tf:"integration_key_wo_version,omitempty"`
 
 	// <i style="color:red;font-weight: bold">(ForceNew)</i> The organization of this resource.
 	// +crossplane:generate:reference:type=github.com/wildbitca/provider-upjet-sentry/apis/namespaced/organization/v1alpha1.Organization
@@ -115,7 +132,6 @@ type IntegrationOpsgenie struct {
 	metav1.TypeMeta   `json:",inline"`
 	metav1.ObjectMeta `json:"metadata,omitempty"`
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.integrationId) || (has(self.initProvider) && has(self.initProvider.integrationId))",message="spec.forProvider.integrationId is a required parameter"
-	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.integrationKeySecretRef)",message="spec.forProvider.integrationKeySecretRef is a required parameter"
 	// +kubebuilder:validation:XValidation:rule="!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.team) || (has(self.initProvider) && has(self.initProvider.team))",message="spec.forProvider.team is a required parameter"
 	Spec   IntegrationOpsgenieSpec   `json:"spec"`
 	Status IntegrationOpsgenieStatus `json:"status,omitempty"`

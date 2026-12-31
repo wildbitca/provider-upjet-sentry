@@ -423,9 +423,9 @@ spec:
                                       `30d`.'
                                     type: string
                                   value:
-                                    description: A positive integer representing the
-                                      number of events in an issue that must come
-                                      in before the alert will fire.
+                                    description: The condition matches when the event
+                                      count for the issue is greater than this non-negative
+                                      threshold.
                                     type: number
                                 type: object
                               eventFrequencyPercent:
@@ -855,6 +855,17 @@ spec:
                         reappearedEvent:
                           type: object
                         regressionEvent:
+                          type: object
+                        seerActivityTrigger:
+                          properties:
+                            stages:
+                              description: 'The Seer stages that trigger the alert.
+                                Valid values are: `rca_completed`, `solution_completed`,
+                                `coding_completed`, and `pr_ready_for_review`.'
+                              items:
+                                type: string
+                              type: array
+                              x-kubernetes-list-type: set
                           type: object
                       type: object
                     type: array
@@ -1237,9 +1248,9 @@ spec:
                                       `30d`.'
                                     type: string
                                   value:
-                                    description: A positive integer representing the
-                                      number of events in an issue that must come
-                                      in before the alert will fire.
+                                    description: The condition matches when the event
+                                      count for the issue is greater than this non-negative
+                                      threshold.
                                     type: number
                                 type: object
                               eventFrequencyPercent:
@@ -1669,6 +1680,17 @@ spec:
                         reappearedEvent:
                           type: object
                         regressionEvent:
+                          type: object
+                        seerActivityTrigger:
+                          properties:
+                            stages:
+                              description: 'The Seer stages that trigger the alert.
+                                Valid values are: `rca_completed`, `solution_completed`,
+                                `coding_completed`, and `pr_ready_for_review`.'
+                              items:
+                                type: string
+                              type: array
+                              x-kubernetes-list-type: set
                           type: object
                       type: object
                     type: array
@@ -2124,9 +2146,9 @@ spec:
                                       `30d`.'
                                     type: string
                                   value:
-                                    description: A positive integer representing the
-                                      number of events in an issue that must come
-                                      in before the alert will fire.
+                                    description: The condition matches when the event
+                                      count for the issue is greater than this non-negative
+                                      threshold.
                                     type: number
                                 type: object
                               eventFrequencyPercent:
@@ -2476,6 +2498,17 @@ spec:
                         reappearedEvent:
                           type: object
                         regressionEvent:
+                          type: object
+                        seerActivityTrigger:
+                          properties:
+                            stages:
+                              description: 'The Seer stages that trigger the alert.
+                                Valid values are: `rca_completed`, `solution_completed`,
+                                `coding_completed`, and `pr_ready_for_review`.'
+                              items:
+                                type: string
+                              type: array
+                              x-kubernetes-list-type: set
                           type: object
                       type: object
                     type: array

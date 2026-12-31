@@ -1,0 +1,17 @@
+# Links a Sentry team to a Slack channel or a CODEOWNERS handle. integrationId is
+# the id of the organization integration for that provider. Sentry allows an
+# external name to be linked to one team only.
+apiVersion: team.upjet-sentry.upbound.io/v1alpha1
+kind: ExternalTeam
+metadata:
+  name: example
+spec:
+  forProvider:
+    organization: my-org
+    team: backend
+    providerName: slack
+    externalName: "#backend-alerts"
+    integrationId: "1234"
+    externalId: C0123456789
+  providerConfigRef:
+    name: default

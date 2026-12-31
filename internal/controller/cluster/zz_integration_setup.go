@@ -11,6 +11,7 @@ import (
 
 	integrationopsgenie "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/integration/integrationopsgenie"
 	integrationpagerduty "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/integration/integrationpagerduty"
+	internalintegration "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/integration/internalintegration"
 )
 
 // Setup_integration creates all controllers with the supplied logger and adds them to
@@ -19,6 +20,7 @@ func Setup_integration(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		integrationopsgenie.Setup,
 		integrationpagerduty.Setup,
+		internalintegration.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -33,6 +35,7 @@ func SetupGated_integration(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		integrationopsgenie.SetupGated,
 		integrationpagerduty.SetupGated,
+		internalintegration.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -46,6 +49,7 @@ func SetupWebhookWithManager_integration(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
 		integrationopsgenie.SetupWebhookWithManager,
 		integrationpagerduty.SetupWebhookWithManager,
+		internalintegration.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
 			return err

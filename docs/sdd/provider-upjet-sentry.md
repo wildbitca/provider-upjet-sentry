@@ -10,7 +10,7 @@ A public Crossplane provider, `github.com/wildbitca/provider-upjet-sentry` (Apac
 
 In scope:
 
-- All 25 managed resources of the pinned upstream release, in a cluster-scoped and a namespaced API tree (50 CRDs) plus `ProviderConfig`, `ProviderConfigUsage` and (namespaced) `ClusterProviderConfig`.
+- All 31 managed resources of the pinned upstream release, in a cluster-scoped and a namespaced API tree (62 CRDs) plus `ProviderConfig`, `ProviderConfigUsage` and (namespaced) `ClusterProviderConfig`.
 - Seven API groups and seven sub-providers plus a family package.
 - Credentials as one JSON Secret key (`token`, `base_url`), skipping empty values.
 - Examples, docs, CI and publish workflows, a package build dry-run.

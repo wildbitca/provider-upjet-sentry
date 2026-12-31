@@ -83,7 +83,8 @@ spec:
                     type: string
                   appConnectPrivateKeySecretRef:
                     description: The App Store Connect API Private Key. Required for
-                      AppStoreConnect sources, invalid for all others.
+                      AppStoreConnect sources, invalid for all others. Conflicts with
+                      `app_connect_private_key_wo`.
                     properties:
                       key:
                         description: The key to select.
@@ -99,6 +100,30 @@ spec:
                     - name
                     - namespace
                     type: object
+                  appConnectPrivateKeyWoSecretRef:
+                    description: The App Store Connect API Private Key. Required for
+                      AppStoreConnect sources unless `app_connect_private_key` is
+                      set, invalid for all others. Conflicts with `app_connect_private_key`.11
+                      or later. It is sent on create, when switching from `app_connect_private_key`,
+                      and whenever `app_connect_private_key_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  appConnectPrivateKeyWoVersion:
+                    description: Version of `app_connect_private_key_wo`.
+                    type: number
                   appId:
                     description: The App Store Connect App ID. Required for AppStoreConnect
                       sources, invalid for all others.
@@ -212,7 +237,7 @@ spec:
                     type: object
                   passwordSecretRef:
                     description: The password for accessing the source. Optional for
-                      HTTP sources, invalid for all others.
+                      HTTP sources, invalid for all others. Conflicts with `password_wo`.
                     properties:
                       key:
                         description: The key to select.
@@ -228,13 +253,36 @@ spec:
                     - name
                     - namespace
                     type: object
+                  passwordWoSecretRef:
+                    description: The password for accessing the source. Optional for
+                      HTTP sources, invalid for all others. Conflicts with `password`.11
+                      or later. It is sent on create, when switching from `password`,
+                      and whenever `password_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  passwordWoVersion:
+                    description: Version of `password_wo`.
+                    type: number
                   prefix:
                     description: The GCS or S3 prefix. Optional for GCS and S3 sourcse,
                       invalid for HTTP and AppStoreConnect sources.
                     type: string
                   privateKeySecretRef:
                     description: The GCS private key. Required for GCS sources, invalid
-                      for all others.
+                      for all others. Conflicts with `private_key_wo`.
                     properties:
                       key:
                         description: The key to select.
@@ -250,6 +298,29 @@ spec:
                     - name
                     - namespace
                     type: object
+                  privateKeyWoSecretRef:
+                    description: The GCS private key. Required for GCS sources unless
+                      `private_key` is set, invalid for all others. Conflicts with
+                      `private_key`.11 or later. It is sent on create, when switching
+                      from `private_key`, and whenever `private_key_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  privateKeyWoVersion:
+                    description: Version of `private_key_wo`.
+                    type: number
                   project:
                     description: The project of this resource.
                     type: string
@@ -333,7 +404,7 @@ spec:
                     type: string
                   secretKeySecretRef:
                     description: The AWS Secret Access Key.Required for S3 sources,
-                      invalid for all others.
+                      invalid for all others. Conflicts with `secret_key_wo`.
                     properties:
                       key:
                         description: The key to select.
@@ -349,6 +420,29 @@ spec:
                     - name
                     - namespace
                     type: object
+                  secretKeyWoSecretRef:
+                    description: The AWS Secret Access Key. Required for S3 sources
+                      unless `secret_key` is set, invalid for all others. Conflicts
+                      with `secret_key`.11 or later. It is sent on create, when switching
+                      from `secret_key`, and whenever `secret_key_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  secretKeyWoVersion:
+                    description: Version of `secret_key_wo`.
+                    type: number
                   type:
                     description: The type of symbol source. One of `appStoreConnect`
                       (App Store Connect), `http` (SymbolServer (HTTP)), `gcs` (Google
@@ -386,7 +480,8 @@ spec:
                     type: string
                   appConnectPrivateKeySecretRef:
                     description: The App Store Connect API Private Key. Required for
-                      AppStoreConnect sources, invalid for all others.
+                      AppStoreConnect sources, invalid for all others. Conflicts with
+                      `app_connect_private_key_wo`.
                     properties:
                       key:
                         description: The key to select.
@@ -402,6 +497,30 @@ spec:
                     - name
                     - namespace
                     type: object
+                  appConnectPrivateKeyWoSecretRef:
+                    description: The App Store Connect API Private Key. Required for
+                      AppStoreConnect sources unless `app_connect_private_key` is
+                      set, invalid for all others. Conflicts with `app_connect_private_key`.11
+                      or later. It is sent on create, when switching from `app_connect_private_key`,
+                      and whenever `app_connect_private_key_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  appConnectPrivateKeyWoVersion:
+                    description: Version of `app_connect_private_key_wo`.
+                    type: number
                   appId:
                     description: The App Store Connect App ID. Required for AppStoreConnect
                       sources, invalid for all others.
@@ -515,7 +634,7 @@ spec:
                     type: object
                   passwordSecretRef:
                     description: The password for accessing the source. Optional for
-                      HTTP sources, invalid for all others.
+                      HTTP sources, invalid for all others. Conflicts with `password_wo`.
                     properties:
                       key:
                         description: The key to select.
@@ -531,13 +650,36 @@ spec:
                     - name
                     - namespace
                     type: object
+                  passwordWoSecretRef:
+                    description: The password for accessing the source. Optional for
+                      HTTP sources, invalid for all others. Conflicts with `password`.11
+                      or later. It is sent on create, when switching from `password`,
+                      and whenever `password_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  passwordWoVersion:
+                    description: Version of `password_wo`.
+                    type: number
                   prefix:
                     description: The GCS or S3 prefix. Optional for GCS and S3 sourcse,
                       invalid for HTTP and AppStoreConnect sources.
                     type: string
                   privateKeySecretRef:
                     description: The GCS private key. Required for GCS sources, invalid
-                      for all others.
+                      for all others. Conflicts with `private_key_wo`.
                     properties:
                       key:
                         description: The key to select.
@@ -553,6 +695,29 @@ spec:
                     - name
                     - namespace
                     type: object
+                  privateKeyWoSecretRef:
+                    description: The GCS private key. Required for GCS sources unless
+                      `private_key` is set, invalid for all others. Conflicts with
+                      `private_key`.11 or later. It is sent on create, when switching
+                      from `private_key`, and whenever `private_key_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  privateKeyWoVersion:
+                    description: Version of `private_key_wo`.
+                    type: number
                   project:
                     description: The project of this resource.
                     type: string
@@ -636,7 +801,7 @@ spec:
                     type: string
                   secretKeySecretRef:
                     description: The AWS Secret Access Key.Required for S3 sources,
-                      invalid for all others.
+                      invalid for all others. Conflicts with `secret_key_wo`.
                     properties:
                       key:
                         description: The key to select.
@@ -652,6 +817,29 @@ spec:
                     - name
                     - namespace
                     type: object
+                  secretKeyWoSecretRef:
+                    description: The AWS Secret Access Key. Required for S3 sources
+                      unless `secret_key` is set, invalid for all others. Conflicts
+                      with `secret_key`.11 or later. It is sent on create, when switching
+                      from `secret_key`, and whenever `secret_key_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  secretKeyWoVersion:
+                    description: Version of `secret_key_wo`.
+                    type: number
                   type:
                     description: The type of symbol source. One of `appStoreConnect`
                       (App Store Connect), `http` (SymbolServer (HTTP)), `gcs` (Google
@@ -774,6 +962,9 @@ spec:
                     description: The App Store Connect Issuer ID. Required for AppStoreConnect
                       sources, invalid for all others.
                     type: string
+                  appConnectPrivateKeyWoVersion:
+                    description: Version of `app_connect_private_key_wo`.
+                    type: number
                   appId:
                     description: The App Store Connect App ID. Required for AppStoreConnect
                       sources, invalid for all others.
@@ -811,10 +1002,16 @@ spec:
                   organization:
                     description: The organization of this resource.
                     type: string
+                  passwordWoVersion:
+                    description: Version of `password_wo`.
+                    type: number
                   prefix:
                     description: The GCS or S3 prefix. Optional for GCS and S3 sourcse,
                       invalid for HTTP and AppStoreConnect sources.
                     type: string
+                  privateKeyWoVersion:
+                    description: Version of `private_key_wo`.
+                    type: number
                   project:
                     description: The project of this resource.
                     type: string
@@ -822,6 +1019,9 @@ spec:
                     description: The source's S3 region. Required for S3 sources,
                       invalid for all others.
                     type: string
+                  secretKeyWoVersion:
+                    description: Version of `secret_key_wo`.
+                    type: number
                   type:
                     description: The type of symbol source. One of `appStoreConnect`
                       (App Store Connect), `http` (SymbolServer (HTTP)), `gcs` (Google

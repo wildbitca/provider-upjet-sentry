@@ -566,7 +566,7 @@ type EventFrequencyCountInitParameters struct {
 	// The time period in which to evaluate the value. e.g. Number of events in an issue is more than `value` in `interval`. Valid values are: `1m`, `5m`, `15m`, `1h`, `1d`, `1w`, and `30d`.
 	Interval *string `json:"interval,omitempty" tf:"interval,omitempty"`
 
-	// A positive integer representing the number of events in an issue that must come in before the alert will fire.
+	// The condition matches when the event count for the issue is greater than this non-negative threshold.
 	Value *float64 `json:"value,omitempty" tf:"value,omitempty"`
 }
 
@@ -576,7 +576,7 @@ type EventFrequencyCountObservation struct {
 	// The time period in which to evaluate the value. e.g. Number of events in an issue is more than `value` in `interval`. Valid values are: `1m`, `5m`, `15m`, `1h`, `1d`, `1w`, and `30d`.
 	Interval *string `json:"interval,omitempty" tf:"interval,omitempty"`
 
-	// A positive integer representing the number of events in an issue that must come in before the alert will fire.
+	// The condition matches when the event count for the issue is greater than this non-negative threshold.
 	Value *float64 `json:"value,omitempty" tf:"value,omitempty"`
 }
 
@@ -589,7 +589,7 @@ type EventFrequencyCountParameters struct {
 	// +kubebuilder:validation:Optional
 	Interval *string `json:"interval" tf:"interval,omitempty"`
 
-	// A positive integer representing the number of events in an issue that must come in before the alert will fire.
+	// The condition matches when the event count for the issue is greater than this non-negative threshold.
 	// +kubebuilder:validation:Optional
 	Value *float64 `json:"value" tf:"value,omitempty"`
 }
@@ -1555,6 +1555,28 @@ type RegressionEventObservation struct {
 type RegressionEventParameters struct {
 }
 
+type SeerActivityTriggerInitParameters struct {
+
+	// The Seer stages that trigger the alert. Valid values are: `rca_completed`, `solution_completed`, `coding_completed`, and `pr_ready_for_review`.
+	// +listType=set
+	Stages []*string `json:"stages,omitempty" tf:"stages,omitempty"`
+}
+
+type SeerActivityTriggerObservation struct {
+
+	// The Seer stages that trigger the alert. Valid values are: `rca_completed`, `solution_completed`, `coding_completed`, and `pr_ready_for_review`.
+	// +listType=set
+	Stages []*string `json:"stages,omitempty" tf:"stages,omitempty"`
+}
+
+type SeerActivityTriggerParameters struct {
+
+	// The Seer stages that trigger the alert. Valid values are: `rca_completed`, `solution_completed`, `coding_completed`, and `pr_ready_for_review`.
+	// +kubebuilder:validation:Optional
+	// +listType=set
+	Stages []*string `json:"stages" tf:"stages,omitempty"`
+}
+
 type SentryAppInitParameters struct {
 
 	// The numeric Sentry App ID. Use `tostring(data.sentry_app_installation.<name>.sentry_app_id)` to source this value.
@@ -1833,6 +1855,8 @@ type TriggerConditionsInitParameters struct {
 	ReappearedEvent *ReappearedEventInitParameters `json:"reappearedEvent,omitempty" tf:"reappeared_event,omitempty"`
 
 	RegressionEvent *RegressionEventInitParameters `json:"regressionEvent,omitempty" tf:"regression_event,omitempty"`
+
+	SeerActivityTrigger *SeerActivityTriggerInitParameters `json:"seerActivityTrigger,omitempty" tf:"seer_activity_trigger,omitempty"`
 }
 
 type TriggerConditionsObservation struct {
@@ -1853,6 +1877,8 @@ type TriggerConditionsObservation struct {
 	ReappearedEvent *ReappearedEventParameters `json:"reappearedEvent,omitempty" tf:"reappeared_event,omitempty"`
 
 	RegressionEvent *RegressionEventParameters `json:"regressionEvent,omitempty" tf:"regression_event,omitempty"`
+
+	SeerActivityTrigger *SeerActivityTriggerObservation `json:"seerActivityTrigger,omitempty" tf:"seer_activity_trigger,omitempty"`
 }
 
 type TriggerConditionsParameters struct {
@@ -1883,6 +1909,9 @@ type TriggerConditionsParameters struct {
 
 	// +kubebuilder:validation:Optional
 	RegressionEvent *RegressionEventParameters `json:"regressionEvent,omitempty" tf:"regression_event,omitempty"`
+
+	// +kubebuilder:validation:Optional
+	SeerActivityTrigger *SeerActivityTriggerParameters `json:"seerActivityTrigger,omitempty" tf:"seer_activity_trigger,omitempty"`
 }
 
 type TriggerConditionsPercentSessionsCountInitParameters struct {

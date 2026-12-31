@@ -1,0 +1,15 @@
+# The token value is returned on creation only and is published to the
+# connection secret.
+apiVersion: organization.upjet-sentry.upbound.io/v1alpha1
+kind: OrganizationAuthToken
+metadata:
+  name: example
+spec:
+  forProvider:
+    organization: my-org
+    name: ci-release-token
+  providerConfigRef:
+    name: default
+  writeConnectionSecretToRef:
+    name: sentry-org-auth-token
+    namespace: crossplane-system

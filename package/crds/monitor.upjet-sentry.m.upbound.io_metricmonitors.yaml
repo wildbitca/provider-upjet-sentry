@@ -136,7 +136,7 @@ spec:
                   eventTypes:
                     description: 'Event types to run the aggregate query on. Valid
                       values are: `error`, `default`, `transaction`, `trace_item_span`,
-                      `trace_item_log`, and `trace_item_metric`.'
+                      `trace_item_log`, `trace_item_metric`, and `trace_item_enrichment`.'
                     items:
                       type: string
                     type: array
@@ -528,7 +528,7 @@ spec:
                   eventTypes:
                     description: 'Event types to run the aggregate query on. Valid
                       values are: `error`, `default`, `transaction`, `trace_item_span`,
-                      `trace_item_log`, and `trace_item_metric`.'
+                      `trace_item_log`, `trace_item_metric`, and `trace_item_enrichment`.'
                     items:
                       type: string
                     type: array
@@ -995,7 +995,7 @@ spec:
                   eventTypes:
                     description: 'Event types to run the aggregate query on. Valid
                       values are: `error`, `default`, `transaction`, `trace_item_span`,
-                      `trace_item_log`, and `trace_item_metric`.'
+                      `trace_item_log`, `trace_item_metric`, and `trace_item_enrichment`.'
                     items:
                       type: string
                     type: array

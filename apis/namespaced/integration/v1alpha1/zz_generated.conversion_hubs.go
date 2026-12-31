@@ -11,3 +11,6 @@ func (tr *IntegrationOpsgenie) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *IntegrationPagerduty) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *InternalIntegration) Hub() {}

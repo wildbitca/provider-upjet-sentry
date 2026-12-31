@@ -81,13 +81,21 @@ var contracts = map[string]stateContract{
 	"sentry_uptime_monitor":            {params: map[string]any{"organization": "acme", "project": "web"}, stateID: "103", externalName: "103"},
 	"sentry_integration_opsgenie":      {params: map[string]any{"organization": "acme"}, stateID: "svc1", externalName: "svc1"},
 	"sentry_integration_pagerduty":     {params: map[string]any{"organization": "acme"}, stateID: "svc2", externalName: "svc2"},
+	"sentry_external_team":             {params: map[string]any{"organization": "acme", "team": "backend"}, stateID: "et1", externalName: "et1"},
+	"sentry_internal_integration":      {params: map[string]any{"organization": "acme"}, stateID: "my-app", externalName: "my-app"},
+	"sentry_organization_auth_token":   {params: map[string]any{"organization": "acme"}, stateID: "tok1", externalName: "tok1"},
 
-	"sentry_organization_member": {params: map[string]any{"organization": "acme"}, stateID: "acme/42", externalName: "42"},
-	"sentry_metric_alert":        {params: map[string]any{"organization": "acme", "project": "web"}, stateID: "acme/web/7", externalName: "7"},
-	"sentry_dashboard":           {params: map[string]any{"organization": "acme"}, stateID: "acme/9", externalName: "9"},
+	"sentry_organization_member":       {params: map[string]any{"organization": "acme"}, stateID: "acme/42", externalName: "42"},
+	"sentry_organization_user_mapping": {params: map[string]any{"organization": "acme"}, stateID: "acme/um1", externalName: "um1"},
+	"sentry_metric_alert":              {params: map[string]any{"organization": "acme", "project": "web"}, stateID: "acme/web/7", externalName: "7"},
+	"sentry_dashboard":                 {params: map[string]any{"organization": "acme"}, stateID: "acme/9", externalName: "9"},
 
 	// State id and import string are the organization slug.
 	"sentry_organization_data_scrubbing": {
+		params:  map[string]any{"organization": "acme"},
+		stateID: "acme", state: map[string]any{"organization": "acme"}, externalName: "acme",
+	},
+	"sentry_organization_settings": {
 		params:  map[string]any{"organization": "acme"},
 		stateID: "acme", state: map[string]any{"organization": "acme"}, externalName: "acme",
 	},
@@ -134,7 +142,7 @@ func TestEveryResourceHasAStateContract(t *testing.T) {
 	}
 }
 
-// TestExternalNameRoundTrip checks, for all 25 resources, that the synthetic
+// TestExternalNameRoundTrip checks, for all 31 resources, that the synthetic
 // state id Upjet writes equals the id the provider stores, and that the
 // external name is recovered from a stored state.
 func TestExternalNameRoundTrip(t *testing.T) {
@@ -192,6 +200,9 @@ var importStrings = map[string]string{
 	"sentry_uptime_monitor":            "acme/103",
 	"sentry_integration_opsgenie":      "acme/5/svc1",
 	"sentry_integration_pagerduty":     "acme/5/svc2",
+	"sentry_external_team":             "acme/backend/et1",
+	"sentry_internal_integration":      "acme/my-app",
+	"sentry_organization_auth_token":   "acme/tok1",
 	"sentry_plugin":                    "acme/web/slack",
 }
 
