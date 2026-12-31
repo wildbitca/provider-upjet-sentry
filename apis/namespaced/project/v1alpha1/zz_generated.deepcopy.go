@@ -2942,6 +2942,16 @@ func (in *ProjectSymbolSourceInitParameters) DeepCopyInto(out *ProjectSymbolSour
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
+	if in.AppConnectPrivateKeyWoSecretRef != nil {
+		in, out := &in.AppConnectPrivateKeyWoSecretRef, &out.AppConnectPrivateKeyWoSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.AppConnectPrivateKeyWoVersion != nil {
+		in, out := &in.AppConnectPrivateKeyWoVersion, &out.AppConnectPrivateKeyWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.AppID != nil {
 		in, out := &in.AppID, &out.AppID
 		*out = new(string)
@@ -2987,6 +2997,16 @@ func (in *ProjectSymbolSourceInitParameters) DeepCopyInto(out *ProjectSymbolSour
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
+	if in.PasswordWoSecretRef != nil {
+		in, out := &in.PasswordWoSecretRef, &out.PasswordWoSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PasswordWoVersion != nil {
+		in, out := &in.PasswordWoVersion, &out.PasswordWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.Prefix != nil {
 		in, out := &in.Prefix, &out.Prefix
 		*out = new(string)
@@ -2995,6 +3015,16 @@ func (in *ProjectSymbolSourceInitParameters) DeepCopyInto(out *ProjectSymbolSour
 	if in.PrivateKeySecretRef != nil {
 		in, out := &in.PrivateKeySecretRef, &out.PrivateKeySecretRef
 		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PrivateKeyWoSecretRef != nil {
+		in, out := &in.PrivateKeyWoSecretRef, &out.PrivateKeyWoSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PrivateKeyWoVersion != nil {
+		in, out := &in.PrivateKeyWoVersion, &out.PrivateKeyWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Project != nil {
@@ -3020,6 +3050,16 @@ func (in *ProjectSymbolSourceInitParameters) DeepCopyInto(out *ProjectSymbolSour
 	if in.SecretKeySecretRef != nil {
 		in, out := &in.SecretKeySecretRef, &out.SecretKeySecretRef
 		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.SecretKeyWoSecretRef != nil {
+		in, out := &in.SecretKeyWoSecretRef, &out.SecretKeyWoSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.SecretKeyWoVersion != nil {
+		in, out := &in.SecretKeyWoVersion, &out.SecretKeyWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Type != nil {
@@ -3094,6 +3134,11 @@ func (in *ProjectSymbolSourceObservation) DeepCopyInto(out *ProjectSymbolSourceO
 		*out = new(string)
 		**out = **in
 	}
+	if in.AppConnectPrivateKeyWoVersion != nil {
+		in, out := &in.AppConnectPrivateKeyWoVersion, &out.AppConnectPrivateKeyWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.AppID != nil {
 		in, out := &in.AppID, &out.AppID
 		*out = new(string)
@@ -3129,9 +3174,19 @@ func (in *ProjectSymbolSourceObservation) DeepCopyInto(out *ProjectSymbolSourceO
 		*out = new(string)
 		**out = **in
 	}
+	if in.PasswordWoVersion != nil {
+		in, out := &in.PasswordWoVersion, &out.PasswordWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.Prefix != nil {
 		in, out := &in.Prefix, &out.Prefix
 		*out = new(string)
+		**out = **in
+	}
+	if in.PrivateKeyWoVersion != nil {
+		in, out := &in.PrivateKeyWoVersion, &out.PrivateKeyWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Project != nil {
@@ -3142,6 +3197,11 @@ func (in *ProjectSymbolSourceObservation) DeepCopyInto(out *ProjectSymbolSourceO
 	if in.Region != nil {
 		in, out := &in.Region, &out.Region
 		*out = new(string)
+		**out = **in
+	}
+	if in.SecretKeyWoVersion != nil {
+		in, out := &in.SecretKeyWoVersion, &out.SecretKeyWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Type != nil {
@@ -3189,6 +3249,16 @@ func (in *ProjectSymbolSourceParameters) DeepCopyInto(out *ProjectSymbolSourcePa
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
+	if in.AppConnectPrivateKeyWoSecretRef != nil {
+		in, out := &in.AppConnectPrivateKeyWoSecretRef, &out.AppConnectPrivateKeyWoSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.AppConnectPrivateKeyWoVersion != nil {
+		in, out := &in.AppConnectPrivateKeyWoVersion, &out.AppConnectPrivateKeyWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.AppID != nil {
 		in, out := &in.AppID, &out.AppID
 		*out = new(string)
@@ -3234,6 +3304,16 @@ func (in *ProjectSymbolSourceParameters) DeepCopyInto(out *ProjectSymbolSourcePa
 		*out = new(v2.LocalSecretKeySelector)
 		**out = **in
 	}
+	if in.PasswordWoSecretRef != nil {
+		in, out := &in.PasswordWoSecretRef, &out.PasswordWoSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PasswordWoVersion != nil {
+		in, out := &in.PasswordWoVersion, &out.PasswordWoVersion
+		*out = new(float64)
+		**out = **in
+	}
 	if in.Prefix != nil {
 		in, out := &in.Prefix, &out.Prefix
 		*out = new(string)
@@ -3242,6 +3322,16 @@ func (in *ProjectSymbolSourceParameters) DeepCopyInto(out *ProjectSymbolSourcePa
 	if in.PrivateKeySecretRef != nil {
 		in, out := &in.PrivateKeySecretRef, &out.PrivateKeySecretRef
 		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PrivateKeyWoSecretRef != nil {
+		in, out := &in.PrivateKeyWoSecretRef, &out.PrivateKeyWoSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.PrivateKeyWoVersion != nil {
+		in, out := &in.PrivateKeyWoVersion, &out.PrivateKeyWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Project != nil {
@@ -3267,6 +3357,16 @@ func (in *ProjectSymbolSourceParameters) DeepCopyInto(out *ProjectSymbolSourcePa
 	if in.SecretKeySecretRef != nil {
 		in, out := &in.SecretKeySecretRef, &out.SecretKeySecretRef
 		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.SecretKeyWoSecretRef != nil {
+		in, out := &in.SecretKeyWoSecretRef, &out.SecretKeyWoSecretRef
+		*out = new(v2.LocalSecretKeySelector)
+		**out = **in
+	}
+	if in.SecretKeyWoVersion != nil {
+		in, out := &in.SecretKeyWoVersion, &out.SecretKeyWoVersion
+		*out = new(float64)
 		**out = **in
 	}
 	if in.Type != nil {

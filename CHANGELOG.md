@@ -9,6 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Five new resources, cluster-scoped and namespaced: `OrganizationAuthToken`, `OrganizationSettings` and `OrganizationUserMapping` (`organization` group), `ExternalTeam` (`team` group) and `InternalIntegration` (`integration` group). Token and client secret values are published to the connection secret.
+- `IntegrationOpsgenie`, `IntegrationPagerduty`: `integrationKeyWoSecretRef` and `integrationKeyWoVersion` (write-only credential).
+- `ProjectSymbolSource`: write-only variants of the credential fields, each with a `...WoVersion` field.
+- `Alert`: `seerActivityTrigger` trigger condition.
+- `CronMonitor`: `slug`.
+
+### Changed
+
+- `jianyuan/sentry` v0.17.0 -> v0.20.1 (31 managed resources). No CRD field or resource is removed.
+- `crossplane-runtime/v2` v2.4.3 -> v2.5.0 and `crossplane/apis/v2` v2.4.3 -> v2.5.0-rc.0.0.20261029180807-76a72bee8a19 (#17, first released after v1.2.0).
+- `IntegrationOpsgenie`, `IntegrationPagerduty`: `integrationKeySecretRef` is no longer required, because the write-only field can be used instead.
+
+### Fixed
+
+- From the upstream provider: `Project` keeps its security token when the token in use is read-only, `OrganizationCodeMapping` filters the code mapping list by project on read, `Dashboard` clears query lists configured as empty, `ProjectKey` applies the JavaScript loader options on create, `Alert` accepts a zero event frequency count, and the provider backs off correctly on rate limits.
+
+### Known limitations
+
+- `OrganizationUserMapping` is found in Sentry by the id recorded in `status.atProvider`. To adopt an existing mapping, import it with `managementPolicies: ["Observe"]` first.
+- Deleting `OrganizationSettings` leaves the settings in Sentry unchanged.
+
+## [1.2.0] - 2026-11-23
+
+### Added
+
 - New resource `ProjectCodeowners` (`sentry_project_codeowners`) in the `project` group, cluster-scoped and namespaced.
 
 ### Changed

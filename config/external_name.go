@@ -95,7 +95,7 @@ func withImportID(e config.ExternalName, keys ...string) config.ExternalName {
 }
 
 // ExternalNameConfigs contains all external name configurations for this
-// provider and doubles as the include list. jianyuan/sentry v0.15.8 has 24
+// provider and doubles as the include list. jianyuan/sentry v0.20.1 has 31
 // managed resources; see docs/architecture/external-names.md for the classes.
 var ExternalNameConfigs = map[string]config.ExternalName{
 	// Slug addressed.
@@ -117,11 +117,15 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	"sentry_uptime_monitor":            withImportID(config.IdentifierFromProvider, "organization"),
 	"sentry_integration_opsgenie":      withImportID(config.IdentifierFromProvider, "organization", "integration_id"),
 	"sentry_integration_pagerduty":     withImportID(config.IdentifierFromProvider, "organization", "integration_id"),
+	"sentry_external_team":             withImportID(config.IdentifierFromProvider, "organization", "team"),
+	"sentry_internal_integration":      withImportID(config.IdentifierFromProvider, "organization"),
+	"sentry_organization_auth_token":   withImportID(config.IdentifierFromProvider, "organization"),
 
 	// Provider assigned id, stored as a composite in state.
-	"sentry_organization_member": compositeFromProvider("{{ .parameters.organization }}/{{ .external_name }}"),
-	"sentry_metric_alert":        compositeFromProvider("{{ .parameters.organization }}/{{ .parameters.project }}/{{ .external_name }}"),
-	"sentry_dashboard":           compositeFromProvider("{{ .parameters.organization }}/{{ .external_name }}"),
+	"sentry_organization_member":       compositeFromProvider("{{ .parameters.organization }}/{{ .external_name }}"),
+	"sentry_organization_user_mapping": compositeFromProvider("{{ .parameters.organization }}/{{ .external_name }}"),
+	"sentry_metric_alert":              compositeFromProvider("{{ .parameters.organization }}/{{ .parameters.project }}/{{ .external_name }}"),
+	"sentry_dashboard":                 compositeFromProvider("{{ .parameters.organization }}/{{ .external_name }}"),
 
 	// Identity made only of parameters. A plugin's id is its name, which is the
 	// required `plugin` parameter.
@@ -144,6 +148,10 @@ var ExternalNameConfigs = map[string]config.ExternalName{
 	// One data scrubbing configuration per organization. The state id and the
 	// import string are both the organization slug (jianyuan/sentry v0.16.1).
 	"sentry_organization_data_scrubbing": paramDrivenID(
+		[]string{"organization"}, []string{"organization"}),
+	// One settings resource per organization. The state id and the import
+	// string are both the organization slug (jianyuan/sentry v0.20.0).
+	"sentry_organization_settings": paramDrivenID(
 		[]string{"organization"}, []string{"organization"}),
 }
 

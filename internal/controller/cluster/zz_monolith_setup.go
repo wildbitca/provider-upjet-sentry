@@ -16,14 +16,18 @@ import (
 	dashboard "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/dashboard/dashboard"
 	integrationopsgenie "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/integration/integrationopsgenie"
 	integrationpagerduty "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/integration/integrationpagerduty"
+	internalintegration "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/integration/internalintegration"
 	cronmonitor "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/monitor/cronmonitor"
 	metricmonitor "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/monitor/metricmonitor"
 	uptimemonitor "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/monitor/uptimemonitor"
 	organization "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organization"
+	organizationauthtoken "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationauthtoken"
 	organizationcodemapping "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationcodemapping"
 	organizationdatascrubbing "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationdatascrubbing"
 	organizationmember "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationmember"
 	organizationrepository "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationrepository"
+	organizationsettings "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationsettings"
+	organizationusermapping "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationusermapping"
 	allprojectsspikeprotection "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/project/allprojectsspikeprotection"
 	project "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/project/project"
 	projectcodeowners "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/project/projectcodeowners"
@@ -34,6 +38,7 @@ import (
 	projectspikeprotection "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/project/projectspikeprotection"
 	projectsymbolsource "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/project/projectsymbolsource"
 	providerconfig "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/providerconfig"
+	externalteam "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/team/externalteam"
 	team "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/team/team"
 	teammember "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/team/teammember"
 )
@@ -49,14 +54,18 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		dashboard.Setup,
 		integrationopsgenie.Setup,
 		integrationpagerduty.Setup,
+		internalintegration.Setup,
 		cronmonitor.Setup,
 		metricmonitor.Setup,
 		uptimemonitor.Setup,
 		organization.Setup,
+		organizationauthtoken.Setup,
 		organizationcodemapping.Setup,
 		organizationdatascrubbing.Setup,
 		organizationmember.Setup,
 		organizationrepository.Setup,
+		organizationsettings.Setup,
+		organizationusermapping.Setup,
 		allprojectsspikeprotection.Setup,
 		project.Setup,
 		projectcodeowners.Setup,
@@ -67,6 +76,7 @@ func Setup_monolith(mgr ctrl.Manager, o controller.Options) error {
 		projectspikeprotection.Setup,
 		projectsymbolsource.Setup,
 		providerconfig.Setup,
+		externalteam.Setup,
 		team.Setup,
 		teammember.Setup,
 	} {
@@ -88,14 +98,18 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		dashboard.SetupGated,
 		integrationopsgenie.SetupGated,
 		integrationpagerduty.SetupGated,
+		internalintegration.SetupGated,
 		cronmonitor.SetupGated,
 		metricmonitor.SetupGated,
 		uptimemonitor.SetupGated,
 		organization.SetupGated,
+		organizationauthtoken.SetupGated,
 		organizationcodemapping.SetupGated,
 		organizationdatascrubbing.SetupGated,
 		organizationmember.SetupGated,
 		organizationrepository.SetupGated,
+		organizationsettings.SetupGated,
+		organizationusermapping.SetupGated,
 		allprojectsspikeprotection.SetupGated,
 		project.SetupGated,
 		projectcodeowners.SetupGated,
@@ -106,6 +120,7 @@ func SetupGated_monolith(mgr ctrl.Manager, o controller.Options) error {
 		projectspikeprotection.SetupGated,
 		projectsymbolsource.SetupGated,
 		providerconfig.SetupGated,
+		externalteam.SetupGated,
 		team.SetupGated,
 		teammember.SetupGated,
 	} {
@@ -126,14 +141,18 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		dashboard.SetupWebhookWithManager,
 		integrationopsgenie.SetupWebhookWithManager,
 		integrationpagerduty.SetupWebhookWithManager,
+		internalintegration.SetupWebhookWithManager,
 		cronmonitor.SetupWebhookWithManager,
 		metricmonitor.SetupWebhookWithManager,
 		uptimemonitor.SetupWebhookWithManager,
 		organization.SetupWebhookWithManager,
+		organizationauthtoken.SetupWebhookWithManager,
 		organizationcodemapping.SetupWebhookWithManager,
 		organizationdatascrubbing.SetupWebhookWithManager,
 		organizationmember.SetupWebhookWithManager,
 		organizationrepository.SetupWebhookWithManager,
+		organizationsettings.SetupWebhookWithManager,
+		organizationusermapping.SetupWebhookWithManager,
 		allprojectsspikeprotection.SetupWebhookWithManager,
 		project.SetupWebhookWithManager,
 		projectcodeowners.SetupWebhookWithManager,
@@ -144,6 +163,7 @@ func SetupWebhookWithManager_monolith(mgr ctrl.Manager) error {
 		projectspikeprotection.SetupWebhookWithManager,
 		projectsymbolsource.SetupWebhookWithManager,
 		providerconfig.SetupWebhookWithManager,
+		externalteam.SetupWebhookWithManager,
 		team.SetupWebhookWithManager,
 		teammember.SetupWebhookWithManager,
 	} {

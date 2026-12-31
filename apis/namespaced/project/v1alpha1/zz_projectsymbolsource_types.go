@@ -50,8 +50,14 @@ type ProjectSymbolSourceInitParameters struct {
 	// The App Store Connect Issuer ID. Required for AppStoreConnect sources, invalid for all others.
 	AppConnectIssuer *string `json:"appConnectIssuer,omitempty" tf:"app_connect_issuer,omitempty"`
 
-	// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others.
+	// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others. Conflicts with `app_connect_private_key_wo`.
 	AppConnectPrivateKeySecretRef *v2.LocalSecretKeySelector `json:"appConnectPrivateKeySecretRef,omitempty" tf:"-"`
+
+	// The App Store Connect API Private Key. Required for AppStoreConnect sources unless `app_connect_private_key` is set, invalid for all others. Conflicts with `app_connect_private_key`.11 or later. It is sent on create, when switching from `app_connect_private_key`, and whenever `app_connect_private_key_wo_version` changes.
+	AppConnectPrivateKeyWoSecretRef *v2.LocalSecretKeySelector `json:"appConnectPrivateKeyWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `app_connect_private_key_wo`.
+	AppConnectPrivateKeyWoVersion *float64 `json:"appConnectPrivateKeyWoVersion,omitempty" tf:"app_connect_private_key_wo_version,omitempty"`
 
 	// The App Store Connect App ID. Required for AppStoreConnect sources, invalid for all others.
 	AppID *string `json:"appId,omitempty" tf:"app_id,omitempty"`
@@ -79,14 +85,26 @@ type ProjectSymbolSourceInitParameters struct {
 	// +kubebuilder:validation:Optional
 	OrganizationSelector *v2.NamespacedSelector `json:"organizationSelector,omitempty" tf:"-"`
 
-	// The password for accessing the source. Optional for HTTP sources, invalid for all others.
+	// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with `password_wo`.
 	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+
+	// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with `password`.11 or later. It is sent on create, when switching from `password`, and whenever `password_wo_version` changes.
+	PasswordWoSecretRef *v2.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `password_wo`.
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
 	// The GCS or S3 prefix. Optional for GCS and S3 sourcse, invalid for HTTP and AppStoreConnect sources.
 	Prefix *string `json:"prefix,omitempty" tf:"prefix,omitempty"`
 
-	// The GCS private key. Required for GCS sources, invalid for all others.
+	// The GCS private key. Required for GCS sources, invalid for all others. Conflicts with `private_key_wo`.
 	PrivateKeySecretRef *v2.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
+
+	// The GCS private key. Required for GCS sources unless `private_key` is set, invalid for all others. Conflicts with `private_key`.11 or later. It is sent on create, when switching from `private_key`, and whenever `private_key_wo_version` changes.
+	PrivateKeyWoSecretRef *v2.LocalSecretKeySelector `json:"privateKeyWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `private_key_wo`.
+	PrivateKeyWoVersion *float64 `json:"privateKeyWoVersion,omitempty" tf:"private_key_wo_version,omitempty"`
 
 	// The project of this resource.
 	// +crossplane:generate:reference:type=github.com/wildbitca/provider-upjet-sentry/apis/namespaced/project/v1alpha1.Project
@@ -103,8 +121,14 @@ type ProjectSymbolSourceInitParameters struct {
 	// The source's S3 region. Required for S3 sources, invalid for all others.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// The AWS Secret Access Key.Required for S3 sources, invalid for all others.
+	// The AWS Secret Access Key.Required for S3 sources, invalid for all others. Conflicts with `secret_key_wo`.
 	SecretKeySecretRef *v2.LocalSecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
+
+	// The AWS Secret Access Key. Required for S3 sources unless `secret_key` is set, invalid for all others. Conflicts with `secret_key`.11 or later. It is sent on create, when switching from `secret_key`, and whenever `secret_key_wo_version` changes.
+	SecretKeyWoSecretRef *v2.LocalSecretKeySelector `json:"secretKeyWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `secret_key_wo`.
+	SecretKeyWoVersion *float64 `json:"secretKeyWoVersion,omitempty" tf:"secret_key_wo_version,omitempty"`
 
 	// The type of symbol source. One of `appStoreConnect` (App Store Connect), `http` (SymbolServer (HTTP)), `gcs` (Google Cloud Storage), `s3` (Amazon S3).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -123,6 +147,9 @@ type ProjectSymbolSourceObservation struct {
 
 	// The App Store Connect Issuer ID. Required for AppStoreConnect sources, invalid for all others.
 	AppConnectIssuer *string `json:"appConnectIssuer,omitempty" tf:"app_connect_issuer,omitempty"`
+
+	// Version of `app_connect_private_key_wo`.
+	AppConnectPrivateKeyWoVersion *float64 `json:"appConnectPrivateKeyWoVersion,omitempty" tf:"app_connect_private_key_wo_version,omitempty"`
 
 	// The App Store Connect App ID. Required for AppStoreConnect sources, invalid for all others.
 	AppID *string `json:"appId,omitempty" tf:"app_id,omitempty"`
@@ -143,14 +170,23 @@ type ProjectSymbolSourceObservation struct {
 	// The organization of this resource.
 	Organization *string `json:"organization,omitempty" tf:"organization,omitempty"`
 
+	// Version of `password_wo`.
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
+
 	// The GCS or S3 prefix. Optional for GCS and S3 sourcse, invalid for HTTP and AppStoreConnect sources.
 	Prefix *string `json:"prefix,omitempty" tf:"prefix,omitempty"`
+
+	// Version of `private_key_wo`.
+	PrivateKeyWoVersion *float64 `json:"privateKeyWoVersion,omitempty" tf:"private_key_wo_version,omitempty"`
 
 	// The project of this resource.
 	Project *string `json:"project,omitempty" tf:"project,omitempty"`
 
 	// The source's S3 region. Required for S3 sources, invalid for all others.
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
+
+	// Version of `secret_key_wo`.
+	SecretKeyWoVersion *float64 `json:"secretKeyWoVersion,omitempty" tf:"secret_key_wo_version,omitempty"`
 
 	// The type of symbol source. One of `appStoreConnect` (App Store Connect), `http` (SymbolServer (HTTP)), `gcs` (Google Cloud Storage), `s3` (Amazon S3).
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
@@ -172,9 +208,17 @@ type ProjectSymbolSourceParameters struct {
 	// +kubebuilder:validation:Optional
 	AppConnectIssuer *string `json:"appConnectIssuer,omitempty" tf:"app_connect_issuer,omitempty"`
 
-	// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others.
+	// The App Store Connect API Private Key. Required for AppStoreConnect sources, invalid for all others. Conflicts with `app_connect_private_key_wo`.
 	// +kubebuilder:validation:Optional
 	AppConnectPrivateKeySecretRef *v2.LocalSecretKeySelector `json:"appConnectPrivateKeySecretRef,omitempty" tf:"-"`
+
+	// The App Store Connect API Private Key. Required for AppStoreConnect sources unless `app_connect_private_key` is set, invalid for all others. Conflicts with `app_connect_private_key`.11 or later. It is sent on create, when switching from `app_connect_private_key`, and whenever `app_connect_private_key_wo_version` changes.
+	// +kubebuilder:validation:Optional
+	AppConnectPrivateKeyWoSecretRef *v2.LocalSecretKeySelector `json:"appConnectPrivateKeyWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `app_connect_private_key_wo`.
+	// +kubebuilder:validation:Optional
+	AppConnectPrivateKeyWoVersion *float64 `json:"appConnectPrivateKeyWoVersion,omitempty" tf:"app_connect_private_key_wo_version,omitempty"`
 
 	// The App Store Connect App ID. Required for AppStoreConnect sources, invalid for all others.
 	// +kubebuilder:validation:Optional
@@ -208,17 +252,33 @@ type ProjectSymbolSourceParameters struct {
 	// +kubebuilder:validation:Optional
 	OrganizationSelector *v2.NamespacedSelector `json:"organizationSelector,omitempty" tf:"-"`
 
-	// The password for accessing the source. Optional for HTTP sources, invalid for all others.
+	// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with `password_wo`.
 	// +kubebuilder:validation:Optional
 	PasswordSecretRef *v2.LocalSecretKeySelector `json:"passwordSecretRef,omitempty" tf:"-"`
+
+	// The password for accessing the source. Optional for HTTP sources, invalid for all others. Conflicts with `password`.11 or later. It is sent on create, when switching from `password`, and whenever `password_wo_version` changes.
+	// +kubebuilder:validation:Optional
+	PasswordWoSecretRef *v2.LocalSecretKeySelector `json:"passwordWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `password_wo`.
+	// +kubebuilder:validation:Optional
+	PasswordWoVersion *float64 `json:"passwordWoVersion,omitempty" tf:"password_wo_version,omitempty"`
 
 	// The GCS or S3 prefix. Optional for GCS and S3 sourcse, invalid for HTTP and AppStoreConnect sources.
 	// +kubebuilder:validation:Optional
 	Prefix *string `json:"prefix,omitempty" tf:"prefix,omitempty"`
 
-	// The GCS private key. Required for GCS sources, invalid for all others.
+	// The GCS private key. Required for GCS sources, invalid for all others. Conflicts with `private_key_wo`.
 	// +kubebuilder:validation:Optional
 	PrivateKeySecretRef *v2.LocalSecretKeySelector `json:"privateKeySecretRef,omitempty" tf:"-"`
+
+	// The GCS private key. Required for GCS sources unless `private_key` is set, invalid for all others. Conflicts with `private_key`.11 or later. It is sent on create, when switching from `private_key`, and whenever `private_key_wo_version` changes.
+	// +kubebuilder:validation:Optional
+	PrivateKeyWoSecretRef *v2.LocalSecretKeySelector `json:"privateKeyWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `private_key_wo`.
+	// +kubebuilder:validation:Optional
+	PrivateKeyWoVersion *float64 `json:"privateKeyWoVersion,omitempty" tf:"private_key_wo_version,omitempty"`
 
 	// The project of this resource.
 	// +crossplane:generate:reference:type=github.com/wildbitca/provider-upjet-sentry/apis/namespaced/project/v1alpha1.Project
@@ -237,9 +297,17 @@ type ProjectSymbolSourceParameters struct {
 	// +kubebuilder:validation:Optional
 	Region *string `json:"region,omitempty" tf:"region,omitempty"`
 
-	// The AWS Secret Access Key.Required for S3 sources, invalid for all others.
+	// The AWS Secret Access Key.Required for S3 sources, invalid for all others. Conflicts with `secret_key_wo`.
 	// +kubebuilder:validation:Optional
 	SecretKeySecretRef *v2.LocalSecretKeySelector `json:"secretKeySecretRef,omitempty" tf:"-"`
+
+	// The AWS Secret Access Key. Required for S3 sources unless `secret_key` is set, invalid for all others. Conflicts with `secret_key`.11 or later. It is sent on create, when switching from `secret_key`, and whenever `secret_key_wo_version` changes.
+	// +kubebuilder:validation:Optional
+	SecretKeyWoSecretRef *v2.LocalSecretKeySelector `json:"secretKeyWoSecretRef,omitempty" tf:"-"`
+
+	// Version of `secret_key_wo`.
+	// +kubebuilder:validation:Optional
+	SecretKeyWoVersion *float64 `json:"secretKeyWoVersion,omitempty" tf:"secret_key_wo_version,omitempty"`
 
 	// The type of symbol source. One of `appStoreConnect` (App Store Connect), `http` (SymbolServer (HTTP)), `gcs` (Google Cloud Storage), `s3` (Amazon S3).
 	// +kubebuilder:validation:Optional

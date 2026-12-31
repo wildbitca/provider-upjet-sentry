@@ -21,7 +21,7 @@ func (mg *IntegrationPagerduty) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this IntegrationPagerduty
 func (tr *IntegrationPagerduty) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"integration_key": "integrationKeySecretRef"}
+	return map[string]string{"integration_key": "integrationKeySecretRef", "integration_key_wo": "integrationKeyWoSecretRef"}
 }
 
 // GetObservation of this IntegrationPagerduty

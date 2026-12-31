@@ -26,4 +26,11 @@ func Configure(p *config.Provider) {
 		r.References["team"] = common.Team()
 		r.References["member_id"] = common.OrganizationMember()
 	})
+
+	p.AddResourceConfigurator("sentry_external_team", func(r *config.Resource) {
+		r.ShortGroup = group
+		r.Kind = "ExternalTeam"
+		r.References["organization"] = common.Organization()
+		r.References["team"] = common.Team()
+	})
 }

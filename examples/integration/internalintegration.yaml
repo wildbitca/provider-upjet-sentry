@@ -1,0 +1,18 @@
+# The client secret is returned on creation only and is published to the
+# connection secret.
+apiVersion: integration.upjet-sentry.upbound.io/v1alpha1
+kind: InternalIntegration
+metadata:
+  name: example
+spec:
+  forProvider:
+    organization: my-org
+    name: Release automation
+    scopes:
+      - project:releases
+      - org:read
+  providerConfigRef:
+    name: default
+  writeConnectionSecretToRef:
+    name: sentry-internal-integration
+    namespace: crossplane-system

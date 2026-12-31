@@ -1,6 +1,6 @@
 # Architecture overview
 
-`provider-upjet-sentry` is an Upjet provider that wraps the Terraform provider `jianyuan/sentry` v0.16.1. It runs the unmodified provider binary through OpenTofu (the "CLI" path), like the sibling `provider-upjet-*` repositories (bunnynet, cloudflare and the template provider).
+`provider-upjet-sentry` is an Upjet provider that wraps the Terraform provider `jianyuan/sentry` v0.20.1. It runs the unmodified provider binary through OpenTofu (the "CLI" path), like the sibling `provider-upjet-*` repositories (bunnynet, cloudflare and the template provider).
 
 ## Why the CLI path
 
@@ -24,7 +24,7 @@ Only `ujconfig.WithIncludeList` is used. Nothing in the repository imports `terr
 | `config/` | Hand-written configuration. `provider.go`, `external_name.go`, `common/` (shared references and `Omit`), `{cluster,namespaced}/<group>/config.go` |
 | `apis/`, `internal/controller/`, `cmd/provider/` | Generated (`zz_*`), plus hand-written `ProviderConfig` types and controllers |
 | `internal/clients/upjet-sentry.go` | `TerraformSetupBuilder`, credential parsing |
-| `package/crds/` | Generated CRDs: 25 resources x 2 scopes + ProviderConfig kinds |
+| `package/crds/` | Generated CRDs: 31 resources x 2 scopes + ProviderConfig kinds |
 | `cluster/images/provider-upjet-sentry/` | Dockerfile (OpenTofu + provider binary, checksum verified) |
 | `scripts/` | `build-family.sh`, `check-groups.sh`, `check-workflows.sh` |
 | `examples/` | One manifest per resource |

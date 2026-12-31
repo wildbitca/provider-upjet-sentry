@@ -1,6 +1,6 @@
 # External names
 
-Implemented in `config/external_name.go`; the map doubles as the include list, so all 25 resources must appear there (`TestIncludeListHasAllResources`).
+Implemented in `config/external_name.go`; the map doubles as the include list, so all 31 resources must appear there (`TestIncludeListHasAllResources`).
 
 Upjet writes a synthetic Terraform state before each refresh, with `id` set to the output of `GetIDFn` and all parameters copied in. The rule that follows from spike S1 (`spikes.md`): **`GetIDFn` returns exactly the `id` that the provider itself stores in state.** The provider's `Read` uses that `id`, plus the `organization` / `project` attributes taken from the parameters.
 
@@ -18,6 +18,8 @@ Verified against the importers of `jianyuan/sentry` v0.15.8 (`internal/provider/
 | `sentry_integration_opsgenie`, `sentry_integration_pagerduty` | `org/integration_id/id` | `id` |
 | `sentry_organization_repository` | `org/integration_type/integration_id/id` | `id` |
 | `sentry_plugin` | `org/project/plugin` | `plugin` |
+| `sentry_internal_integration`, `sentry_organization_auth_token` | `org/id` | `id` |
+| `sentry_external_team` | `org/team/id` | `id` |
 
 `sentry_organization`, `sentry_organization_member`, `sentry_dashboard`, `sentry_metric_alert`, `sentry_team_member` and the `sentry_project_*` singletons already use the same string for import and state, so they keep `GetImportIDFn` nil.
 
@@ -26,9 +28,9 @@ Verified against the importers of `jianyuan/sentry` v0.15.8 (`internal/provider/
 | Strategy | Used by | `GetIDFn` | `GetExternalNameFn` |
 |---|---|---|---|
 | `slugAsIdentifier` | `sentry_organization`, `sentry_team`, `sentry_project` | external name | state `id`; `slug` is seeded from the external name and omitted from `forProvider` |
-| `config.IdentifierFromProvider` | 12 resources whose state `id` is the bare provider id | external name | state `id` |
-| `compositeFromProvider(tmpl)` | `sentry_organization_member` (`org/id`), `sentry_metric_alert` (`org/project/id`), `sentry_dashboard` (`org/id`) | template over `.parameters` and `.external_name` | last template part of state `id` |
-| `paramDrivenID(idKeys, nameKeys)` | `sentry_plugin` (id = the `plugin` parameter), `sentry_team_member`, `sentry_project_inbound_data_filter`, `sentry_project_spike_protection`, `sentry_organization_data_scrubbing` (id = organization slug), and the id-less `sentry_project_ownership`, `sentry_all_projects_spike_protection` | parameters joined with `/` (error naming the missing parameter) | state attributes `nameKeys` joined with `/` (never from `id`) |
+| `config.IdentifierFromProvider` | 15 resources whose state `id` is the bare provider id | external name | state `id` |
+| `compositeFromProvider(tmpl)` | `sentry_organization_member` (`org/id`), `sentry_organization_user_mapping` (`org/id`), `sentry_metric_alert` (`org/project/id`), `sentry_dashboard` (`org/id`) | template over `.parameters` and `.external_name` | last template part of state `id` |
+| `paramDrivenID(idKeys, nameKeys)` | `sentry_plugin` (id = the `plugin` parameter), `sentry_team_member`, `sentry_project_inbound_data_filter`, `sentry_project_spike_protection`, `sentry_organization_data_scrubbing` (id = organization slug), `sentry_organization_settings` (id = organization slug), and the id-less `sentry_project_ownership`, `sentry_all_projects_spike_protection` | parameters joined with `/` (error naming the missing parameter) | state attributes `nameKeys` joined with `/` (never from `id`) |
 
 `DisableNameInitializer` is true for every strategy except `slugAsIdentifier`: provider-assigned ids must not default to `metadata.name`.
 
@@ -41,7 +43,7 @@ Verified against the importers of `jianyuan/sentry` v0.15.8 (`internal/provider/
 
 ## Tests
 
-`config/external_name_test.go` has table tests per strategy (`GetIDFn`, `GetExternalNameFn`, missing parameters). `config/external_name_test.go` also has `TestGetImportIDFn`. `config/contract_test.go` holds the stored-state-id contract for all 25 resources and checks the round trip `GetIDFn` -> state id -> `GetExternalNameFn`, plus that the pinned schema contains exactly the 25 resources, so a provider bump that adds a resource fails the build until it is configured. `TestImportIDRoundTrip` checks, for every composite importer, the exact import string, that its last segment is the stored state id, that `GetIDFn` stays bare, and that an empty external name or a missing organization is handled.
+`config/external_name_test.go` has table tests per strategy (`GetIDFn`, `GetExternalNameFn`, missing parameters). `config/external_name_test.go` also has `TestGetImportIDFn`. `config/contract_test.go` holds the stored-state-id contract for all 31 resources and checks the round trip `GetIDFn` -> state id -> `GetExternalNameFn`, plus that the pinned schema contains exactly the 31 resources, so a provider bump that adds a resource fails the build until it is configured. `TestImportIDRoundTrip` checks, for every composite importer, the exact import string, that its last segment is the stored state id, that `GetIDFn` stays bare, and that an empty external name or a missing organization is handled.
 
 ## Known limitation: empty id in the first synthetic state
 

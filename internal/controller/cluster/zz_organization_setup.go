@@ -10,10 +10,13 @@ import (
 	"github.com/crossplane/upjet/v2/pkg/controller"
 
 	organization "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organization"
+	organizationauthtoken "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationauthtoken"
 	organizationcodemapping "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationcodemapping"
 	organizationdatascrubbing "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationdatascrubbing"
 	organizationmember "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationmember"
 	organizationrepository "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationrepository"
+	organizationsettings "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationsettings"
+	organizationusermapping "github.com/wildbitca/provider-upjet-sentry/internal/controller/cluster/organization/organizationusermapping"
 )
 
 // Setup_organization creates all controllers with the supplied logger and adds them to
@@ -21,10 +24,13 @@ import (
 func Setup_organization(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		organization.Setup,
+		organizationauthtoken.Setup,
 		organizationcodemapping.Setup,
 		organizationdatascrubbing.Setup,
 		organizationmember.Setup,
 		organizationrepository.Setup,
+		organizationsettings.Setup,
+		organizationusermapping.Setup,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -38,10 +44,13 @@ func Setup_organization(mgr ctrl.Manager, o controller.Options) error {
 func SetupGated_organization(mgr ctrl.Manager, o controller.Options) error {
 	for _, setup := range []func(ctrl.Manager, controller.Options) error{
 		organization.SetupGated,
+		organizationauthtoken.SetupGated,
 		organizationcodemapping.SetupGated,
 		organizationdatascrubbing.SetupGated,
 		organizationmember.SetupGated,
 		organizationrepository.SetupGated,
+		organizationsettings.SetupGated,
+		organizationusermapping.SetupGated,
 	} {
 		if err := setup(mgr, o); err != nil {
 			return err
@@ -54,10 +63,13 @@ func SetupGated_organization(mgr ctrl.Manager, o controller.Options) error {
 func SetupWebhookWithManager_organization(mgr ctrl.Manager) error {
 	for _, setup := range []func(ctrl.Manager) error{
 		organization.SetupWebhookWithManager,
+		organizationauthtoken.SetupWebhookWithManager,
 		organizationcodemapping.SetupWebhookWithManager,
 		organizationdatascrubbing.SetupWebhookWithManager,
 		organizationmember.SetupWebhookWithManager,
 		organizationrepository.SetupWebhookWithManager,
+		organizationsettings.SetupWebhookWithManager,
+		organizationusermapping.SetupWebhookWithManager,
 	} {
 		if err := setup(mgr); err != nil {
 			return err

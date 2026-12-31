@@ -1,0 +1,13 @@
+# One per organization. Deleting this object leaves the settings in Sentry as
+# they are.
+apiVersion: organization.upjet-sentry.upbound.io/v1alpha1
+kind: OrganizationSettings
+metadata:
+  name: example
+spec:
+  forProvider:
+    organization: my-org
+    require2Fa: true
+    allowJoinRequests: false
+  providerConfigRef:
+    name: default

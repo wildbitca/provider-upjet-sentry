@@ -21,7 +21,7 @@ func (mg *IntegrationOpsgenie) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this IntegrationOpsgenie
 func (tr *IntegrationOpsgenie) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"integration_key": "integrationKeySecretRef"}
+	return map[string]string{"integration_key": "integrationKeySecretRef", "integration_key_wo": "integrationKeyWoSecretRef"}
 }
 
 // GetObservation of this IntegrationOpsgenie

@@ -79,7 +79,8 @@ spec:
                       or use the `sentry_organization_integration` data source.'
                     type: string
                   integrationKeySecretRef:
-                    description: The integration key of the PagerDuty service.
+                    description: The integration key of the PagerDuty service. Exactly
+                      one of `integration_key` or `integration_key_wo` must be set.
                     properties:
                       key:
                         description: The key to select.
@@ -95,6 +96,30 @@ spec:
                     - name
                     - namespace
                     type: object
+                  integrationKeyWoSecretRef:
+                    description: The integration key of the PagerDuty service. Exactly
+                      one of `integration_key` or `integration_key_wo` must be set.11
+                      or later. It is sent on create, when switching from `integration_key`,
+                      and whenever `integration_key_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  integrationKeyWoVersion:
+                    description: 'Version of `integration_key_wo`. Ensure that if
+                      an attribute is set, also these are set: "[integration_key_wo]".'
+                    type: number
                   organization:
                     description: '<i style="color:red;font-weight: bold">(ForceNew)</i>
                       The organization of this resource.'
@@ -198,7 +223,8 @@ spec:
                       or use the `sentry_organization_integration` data source.'
                     type: string
                   integrationKeySecretRef:
-                    description: The integration key of the PagerDuty service.
+                    description: The integration key of the PagerDuty service. Exactly
+                      one of `integration_key` or `integration_key_wo` must be set.
                     properties:
                       key:
                         description: The key to select.
@@ -214,6 +240,30 @@ spec:
                     - name
                     - namespace
                     type: object
+                  integrationKeyWoSecretRef:
+                    description: The integration key of the PagerDuty service. Exactly
+                      one of `integration_key` or `integration_key_wo` must be set.11
+                      or later. It is sent on create, when switching from `integration_key`,
+                      and whenever `integration_key_wo_version` changes.
+                    properties:
+                      key:
+                        description: The key to select.
+                        type: string
+                      name:
+                        description: Name of the secret.
+                        type: string
+                      namespace:
+                        description: Namespace of the secret.
+                        type: string
+                    required:
+                    - key
+                    - name
+                    - namespace
+                    type: object
+                  integrationKeyWoVersion:
+                    description: 'Version of `integration_key_wo`. Ensure that if
+                      an attribute is set, also these are set: "[integration_key_wo]".'
+                    type: number
                   organization:
                     description: '<i style="color:red;font-weight: bold">(ForceNew)</i>
                       The organization of this resource.'
@@ -297,8 +347,6 @@ spec:
                   service:
                     description: The name of the PagerDuty service.
                     type: string
-                required:
-                - integrationKeySecretRef
                 type: object
               managementPolicies:
                 default:
@@ -391,9 +439,6 @@ spec:
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.integrationId)
                 || (has(self.initProvider) && has(self.initProvider.integrationId))'
-            - message: spec.forProvider.integrationKeySecretRef is a required parameter
-              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
-                || ''Update'' in self.managementPolicies) || has(self.forProvider.integrationKeySecretRef)'
             - message: spec.forProvider.service is a required parameter
               rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
                 || ''Update'' in self.managementPolicies) || has(self.forProvider.service)
@@ -411,6 +456,10 @@ spec:
                       The ID of the PagerDuty integration. Source from the URL `https://<organization>.sentry.io/settings/integrations/pagerduty/<integration-id>/`
                       or use the `sentry_organization_integration` data source.'
                     type: string
+                  integrationKeyWoVersion:
+                    description: 'Version of `integration_key_wo`. Ensure that if
+                      an attribute is set, also these are set: "[integration_key_wo]".'
+                    type: number
                   organization:
                     description: '<i style="color:red;font-weight: bold">(ForceNew)</i>
                       The organization of this resource.'

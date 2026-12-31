@@ -21,7 +21,7 @@ func (mg *ProjectSymbolSource) GetTerraformResourceType() string {
 
 // GetConnectionDetailsMapping for this ProjectSymbolSource
 func (tr *ProjectSymbolSource) GetConnectionDetailsMapping() map[string]string {
-	return map[string]string{"app_connect_private_key": "appConnectPrivateKeySecretRef", "password": "passwordSecretRef", "private_key": "privateKeySecretRef", "secret_key": "secretKeySecretRef"}
+	return map[string]string{"app_connect_private_key": "appConnectPrivateKeySecretRef", "app_connect_private_key_wo": "appConnectPrivateKeyWoSecretRef", "password": "passwordSecretRef", "password_wo": "passwordWoSecretRef", "private_key": "privateKeySecretRef", "private_key_wo": "privateKeyWoSecretRef", "secret_key": "secretKeySecretRef", "secret_key_wo": "secretKeyWoSecretRef"}
 }
 
 // GetObservation of this ProjectSymbolSource

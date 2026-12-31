@@ -10,6 +10,9 @@ package v1alpha1
 func (tr *Organization) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *OrganizationAuthToken) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *OrganizationCodeMapping) Hub() {}
 
 // Hub marks this type as a conversion hub.
@@ -20,3 +23,9 @@ func (tr *OrganizationMember) Hub() {}
 
 // Hub marks this type as a conversion hub.
 func (tr *OrganizationRepository) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *OrganizationSettings) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *OrganizationUserMapping) Hub() {}

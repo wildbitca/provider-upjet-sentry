@@ -1,0 +1,16 @@
+# Maps a Sentry user to an identity in an external provider. To adopt an existing
+# mapping, start with managementPolicies: ["Observe"] so that it is imported.
+apiVersion: organization.upjet-sentry.upbound.io/v1alpha1
+kind: OrganizationUserMapping
+metadata:
+  name: example
+spec:
+  forProvider:
+    organization: my-org
+    userId: 12345
+    integrationId: 6789
+    externalProvider: gitlab
+    externalId: "67890"
+    externalName: "@jane.doe"
+  providerConfigRef:
+    name: default

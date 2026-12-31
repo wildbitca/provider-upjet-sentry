@@ -144,7 +144,7 @@ type MetricMonitorInitParameters struct {
 	// Environment to run the aggregate query on.
 	Environment *string `json:"environment,omitempty" tf:"environment,omitempty"`
 
-	// Event types to run the aggregate query on. Valid values are: `error`, `default`, `transaction`, `trace_item_span`, `trace_item_log`, and `trace_item_metric`.
+	// Event types to run the aggregate query on. Valid values are: `error`, `default`, `transaction`, `trace_item_span`, `trace_item_log`, `trace_item_metric`, and `trace_item_enrichment`.
 	// +listType=set
 	EventTypes []*string `json:"eventTypes,omitempty" tf:"event_types,omitempty"`
 
@@ -211,7 +211,7 @@ type MetricMonitorObservation struct {
 	// Environment to run the aggregate query on.
 	Environment *string `json:"environment,omitempty" tf:"environment,omitempty"`
 
-	// Event types to run the aggregate query on. Valid values are: `error`, `default`, `transaction`, `trace_item_span`, `trace_item_log`, and `trace_item_metric`.
+	// Event types to run the aggregate query on. Valid values are: `error`, `default`, `transaction`, `trace_item_span`, `trace_item_log`, `trace_item_metric`, and `trace_item_enrichment`.
 	// +listType=set
 	EventTypes []*string `json:"eventTypes,omitempty" tf:"event_types,omitempty"`
 
@@ -317,7 +317,7 @@ type MetricMonitorParameters struct {
 	// +kubebuilder:validation:Optional
 	Environment *string `json:"environment,omitempty" tf:"environment,omitempty"`
 
-	// Event types to run the aggregate query on. Valid values are: `error`, `default`, `transaction`, `trace_item_span`, `trace_item_log`, and `trace_item_metric`.
+	// Event types to run the aggregate query on. Valid values are: `error`, `default`, `transaction`, `trace_item_span`, `trace_item_log`, `trace_item_metric`, and `trace_item_enrichment`.
 	// +kubebuilder:validation:Optional
 	// +listType=set
 	EventTypes []*string `json:"eventTypes,omitempty" tf:"event_types,omitempty"`
