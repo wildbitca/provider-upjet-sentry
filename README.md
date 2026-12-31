@@ -1,6 +1,6 @@
 # Provider Sentry
 
-`provider-sentry` is a [Crossplane](https://crossplane.io/) provider built with [Upjet](https://github.com/crossplane/upjet). It exposes XRM-conformant managed resources for [Sentry](https://sentry.io) by wrapping the [`jianyuan/sentry`](https://registry.terraform.io/providers/jianyuan/sentry/latest/docs) Terraform provider (v0.16.1), run through OpenTofu.
+`provider-sentry` is a [Crossplane](https://crossplane.io/) provider built with [Upjet](https://github.com/crossplane/upjet). It exposes XRM-conformant managed resources for [Sentry](https://sentry.io) by wrapping the [`jianyuan/sentry`](https://registry.terraform.io/providers/jianyuan/sentry/latest/docs) Terraform provider (v0.20.1), run through OpenTofu.
 
 It covers all 31 managed resources of the upstream provider, in a cluster-scoped and a namespaced API tree.
 

@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `jianyuan/sentry` v0.17.0 -> v0.20.1 (31 managed resources). No CRD field or resource is removed.
+- `crossplane-runtime/v2` v2.4.3 -> v2.5.0 and `crossplane/apis/v2` v2.4.3 -> v2.5.0-rc.0.0.20261029180807-76a72bee8a19 (#17, first released after v1.2.0).
 - `IntegrationOpsgenie`, `IntegrationPagerduty`: `integrationKeySecretRef` is no longer required, because the write-only field can be used instead.
 
 ### Fixed

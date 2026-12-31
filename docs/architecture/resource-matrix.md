@@ -26,7 +26,7 @@ Class: A bare provider-assigned id in state, B composite id in state, C slug is 
 | `sentry_project_spike_protection` | project | `ProjectSpikeProtection` | P | project slug; id `org/project` | | ok |
 | `sentry_all_projects_spike_protection` | project | `AllProjectsSpikeProtection` | D | organization | | ok (round trip unit-tested only) |
 | `sentry_project_inbound_data_filter` | project | `ProjectInboundDataFilter` | P | `filter_id`; id `org/project/filter` | | ok |
-| `sentry_project_symbol_source` | project | `ProjectSymbolSource` | A | source id | `app_connect_private_key`, `password`, `private_key`, `secret_key` -> `*SecretRef` | ok |
+| `sentry_project_symbol_source` | project | `ProjectSymbolSource` | A | source id | `app_connect_private_key`, `password`, `private_key`, `secret_key` -> `*SecretRef`; write-only `*WoSecretRef` + `*WoVersion` for each | ok |
 | `sentry_issue_alert` | alert | `IssueAlert` | A | rule id | omitted `actions`, `conditions`, `filters` (deprecated JSON strings; use `*_v2`) | ok |
 | `sentry_metric_alert` | alert | `MetricAlert` | B | rule id; id `org/project/rule` | | ok |
 | `sentry_alert` | alert | `Alert` | A | alert id | omitted `action_filters.actions.plugin` (cannot be created) | ok |
@@ -34,10 +34,14 @@ Class: A bare provider-assigned id in state, B composite id in state, C slug is 
 | `sentry_cron_monitor` | monitor | `CronMonitor` | A | monitor id | | ok |
 | `sentry_metric_monitor` | monitor | `MetricMonitor` | A | monitor id | | ok |
 | `sentry_uptime_monitor` | monitor | `UptimeMonitor` | A | monitor id | | ok |
-| `sentry_integration_opsgenie` | integration | `IntegrationOpsgenie` | A | service id (`team` is the Opsgenie team label, a plain string) | `integration_key` -> `integrationKeySecretRef` | ok |
-| `sentry_integration_pagerduty` | integration | `IntegrationPagerduty` | A | service id | `integration_key` -> `integrationKeySecretRef` | ok |
+| `sentry_integration_opsgenie` | integration | `IntegrationOpsgenie` | A | service id (`team` is the Opsgenie team label, a plain string) | `integration_key` -> `integrationKeySecretRef`, or write-only `integrationKeyWoSecretRef` + `integrationKeyWoVersion` | ok |
+| `sentry_integration_pagerduty` | integration | `IntegrationPagerduty` | A | service id | `integration_key` -> `integrationKeySecretRef`, or write-only `integrationKeyWoSecretRef` + `integrationKeyWoVersion` | ok |
 | `sentry_internal_integration` | integration | `InternalIntegration` | A | provider id | `client_secret` -> connection details | ok (round trip unit-tested only) |
 | `sentry_dashboard` | dashboard | `Dashboard` | B | dashboard id; id `org/dashboard` | | ok |
+
+## Write-only credential fields
+
+A `*WoSecretRef` field is sent to Sentry but never stored in Terraform state. Changing its Secret alone does not trigger an update: increase the matching `*WoVersion`. `IntegrationOpsgenie` and `IntegrationPagerduty` need exactly one of `integrationKeySecretRef` or `integrationKeyWoSecretRef`; the provider enforces this, not the CRD. Behavior against a live Sentry is **unverified**.
 
 ## References
 
