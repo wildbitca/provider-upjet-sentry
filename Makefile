@@ -4,7 +4,7 @@
 PROJECT_NAME ?= provider-upjet-sentry
 PROJECT_REPO ?= github.com/wildbitca/$(PROJECT_NAME)
 
-export OPENTOFU_VERSION ?= 1.13.9
+export OPENTOFU_VERSION ?= 1.13.14
 
 export TERRAFORM_PROVIDER_SOURCE ?= jianyuan/sentry
 export TERRAFORM_PROVIDER_REPO ?= https://github.com/jianyuan/terraform-provider-sentry
@@ -16,8 +16,8 @@ export TERRAFORM_DOCS_PATH ?= docs/resources
 
 # Pinned SHA-256 of the artifacts baked into the images. Update them together with the
 # versions above, from the SHA256SUMS published next to each release.
-export OPENTOFU_SHA256_AMD64 ?= bc44eb6b06446ba83bd4072114891987f590f66cca712737a7f1147c50c539ce
-export OPENTOFU_SHA256_ARM64 ?= 04f7c93828b859d420269ed30f923ffebf09157b5d7fb95bf8d88a4d208b7fa3
+export OPENTOFU_SHA256_AMD64 ?= 0d0db2d476be176904cb4f3052560ee9ca2c85cf6c8d707186988ffd4ef18bea
+export OPENTOFU_SHA256_ARM64 ?= fe9bfdd04b2dc8cd54ed840f19a8fb0fdd174f7a16f174a281c03f1bfaeb23f7
 export TERRAFORM_PROVIDER_SHA256_AMD64 ?= 7f8c229af35e78c981bf5bd62b8d4c412448450e6b86baf9a74a5ca0fb47c913
 export TERRAFORM_PROVIDER_SHA256_ARM64 ?= ad584b200b528e2bac1fc519c512de14871fd6e3814cb8570e5987daacb18a7d
 export TERRAFORM_PROVIDER_LICENSE_SHA256 ?= 17e17df3775e2907abfc0e66cd0e9af02a01fca6accd96dbaf4928615f075d5a
@@ -50,7 +50,7 @@ NPROCS ?= 1
 # to half the number of CPU cores.
 GO_TEST_PARALLEL := $(shell echo $$(( $(NPROCS) / 2 )))
 
-GOLANGCILINT_VERSION ?= 2.15.0
+GOLANGCILINT_VERSION ?= 2.16.0
 # Provider family sub-packages to build with the upbound build system. Use "config" for the
 # family provider, or list individual API groups (e.g., "team project").
 SUBPACKAGES ?= config
@@ -64,12 +64,12 @@ GO_SUBDIRS += cmd internal apis config
 # ====================================================================================
 # Setup Kubernetes tools
 
-KIND_VERSION = v0.31.0
+KIND_VERSION = v0.33.0
 UPTEST_VERSION = v2.2.0
 CRDDIFF_VERSION = v0.12.1
-CROSSPLANE_CLI_VERSION = v2.1.3
+CROSSPLANE_CLI_VERSION = v2.5.1
 # for e2e testing
-CROSSPLANE_VERSION = 2.1.3
+CROSSPLANE_VERSION = 2.5.0
 -include build/makelib/k8s_tools.mk
 
 # ====================================================================================
@@ -297,7 +297,7 @@ CROSSPLANE_NAMESPACE = crossplane-system
 # - UPTEST_EXAMPLE_LIST, a comma-separated list of examples to test
 uptest: $(UPTEST) $(KUBECTL) $(CHAINSAW) $(CROSSPLANE_CLI)
 	@$(INFO) running automated tests
-	@KUBECTL=$(KUBECTL) CHAINSAW=$(CHAINSAW) CROSSPLANE_CLI=$(CROSSPLANE_CLI) CROSSPLANE_NAMESPACE=$(CROSSPLANE_NAMESPACE) $(UPTEST) e2e "${UPTEST_EXAMPLE_LIST}" --data-source="${UPTEST_DATASOURCE_PATH}" --setup-script=cluster/test/setup.sh --default-conditions="Test" || $(FAIL)
+	@KUBECTL=$(KUBECTL) CHAINSAW=$(CHAINSAW) CROSSPLANE_CLI=$(CROSSPLANE_CLI) CROSSPLANE_NAMESPACE=$(CROSSPLANE_NAMESPACE) $(UPTEST) e2e "${UPTEST_EXAMPLE_LIST}" --data-source="${UPTEST_DATASOURCE_PATH}" --setup-script=cluster/test/setup.sh --default-conditions="Test" $(if $(filter true,$(CROSSPLANE_CLI_SPLIT)),--use-library-mode) || $(FAIL)
 	@$(OK) running automated tests
 
 local-deploy: build controlplane.up local.xpkg.deploy.provider.$(PROJECT_NAME)

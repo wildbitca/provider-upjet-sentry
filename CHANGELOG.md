@@ -18,7 +18,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `jianyuan/sentry` v0.17.0 -> v0.20.1 (31 managed resources). No CRD field or resource is removed.
-- `crossplane-runtime/v2` v2.4.3 -> v2.5.0 and `crossplane/apis/v2` v2.4.3 -> v2.5.0-rc.0.0.20261029180807-76a72bee8a19 (#17, first released after v1.2.0).
+- `crossplane-runtime/v2` v2.4.3 -> v2.5.1 and `crossplane/apis/v2` v2.4.3 -> v2.5.0 (the final release replaces the pre-release pin from #17).
+- Libraries: Kubernetes libraries 0.37.4, grpc 1.86.0, OpenTelemetry 1.48.0, mergo 1.1.0, afero 1.16.1, x/tools 0.54.0.
+- Tooling and base image: Go 1.27.5, OpenTofu 1.13.14, golangci-lint 2.16.0, Buildx 0.39.1, Alpine 3.25.1.
+- `build/` synced with crossplane/build 748c24dd; Crossplane CLI 2.5.1 (end-to-end tests and release publishing), Crossplane 2.5.0 and kind 0.33.0 for end-to-end tests.
+- Pinned GitHub Actions updated; `golangci-lint-action` v10.0.0 is a major bump.
 - `IntegrationOpsgenie`, `IntegrationPagerduty`: `integrationKeySecretRef` is no longer required, because the write-only field can be used instead.
 
 ### Fixed
