@@ -2,15 +2,17 @@ package clients
 
 import (
 	"context"
+	"reflect"
 	"strings"
 	"testing"
 
 	corev1 "k8s.io/api/core/v1"
+	kerrors "k8s.io/apimachinery/pkg/api/errors"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
+	"k8s.io/apimachinery/pkg/runtime/schema"
 	"k8s.io/apimachinery/pkg/types"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 
 	"github.com/crossplane/crossplane-runtime/v2/pkg/resource"
 	xpv2 "github.com/crossplane/crossplane/apis/v2/core/v2"
@@ -40,6 +42,56 @@ func newScheme(t *testing.T) *runtime.Scheme {
 		}
 	}
 	return s
+}
+
+// objectID identifies a stored object. It uses the Go type because the cluster
+// and namespaced API groups share type names.
+type objectID struct {
+	kind reflect.Type
+	key  client.ObjectKey
+}
+
+// memoryClient is an in-memory client.Client with the calls the setup builder
+// makes: Scheme, Get and Create. Any other call panics on the nil interface.
+//
+// It stands in for controller-runtime's fake client, which does not compile
+// against k8s.io 0.38 (controller-runtime 0.25.3).
+type memoryClient struct {
+	client.Client
+	scheme  *runtime.Scheme
+	objects map[objectID]client.Object
+}
+
+func newMemoryClient(t *testing.T, objs ...client.Object) *memoryClient {
+	t.Helper()
+	c := &memoryClient{scheme: newScheme(t), objects: map[objectID]client.Object{}}
+	for _, o := range objs {
+		if err := c.Create(context.Background(), o); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return c
+}
+
+func (c *memoryClient) Scheme() *runtime.Scheme { return c.scheme }
+
+func (c *memoryClient) Get(_ context.Context, key client.ObjectKey, obj client.Object, _ ...client.GetOption) error {
+	stored, ok := c.objects[objectID{reflect.TypeOf(obj), key}]
+	if !ok {
+		return kerrors.NewNotFound(schema.GroupResource{Resource: reflect.TypeOf(obj).String()}, key.Name)
+	}
+	// Copy so that callers cannot mutate the stored object.
+	reflect.ValueOf(obj).Elem().Set(reflect.ValueOf(stored.DeepCopyObject()).Elem())
+	return nil
+}
+
+func (c *memoryClient) Create(_ context.Context, obj client.Object, _ ...client.CreateOption) error {
+	id := objectID{reflect.TypeOf(obj), client.ObjectKeyFromObject(obj)}
+	if _, ok := c.objects[id]; ok {
+		return kerrors.NewAlreadyExists(schema.GroupResource{Resource: id.kind.String()}, obj.GetName())
+	}
+	c.objects[id] = obj.DeepCopyObject().(client.Object)
+	return nil
 }
 
 // clusterScopedGet mimics the API server for cluster-scoped kinds: the
@@ -187,7 +239,7 @@ func TestTerraformSetupBuilder(t *testing.T) {
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {
-			kube := fake.NewClientBuilder().WithScheme(newScheme(t)).WithObjects(tc.objs...).Build()
+			kube := newMemoryClient(t, tc.objs...)
 			setup, err := TerraformSetupBuilder("1.13.2", "jianyuan/sentry", "0.15.8")(context.Background(), clusterScopedGet{kube}, tc.mg)
 			if tc.wantErr != "" {
 				if err == nil || !strings.Contains(err.Error(), tc.wantErr) {
